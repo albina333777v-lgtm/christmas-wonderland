@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+/* ===== Фирменные цвета и шрифты (используются как классы Tailwind: bg-wine, text-gold, font-display …) ===== */
+@theme {
+  --color-wine: #6b1424;
+  --color-wine-deep: #430b16;
+  --color-pine: #173a2b;
+  --color-pine-deep: #0e2219;
+  --color-gold: #c9a24a;
+  --color-gold-light: #ecd59a;
+  --color-gold-deep: #8f6b22;
+  --color-candle: #e8873a;
+  --color-cream: #f4ead8;
+  --color-milk: #fbf7ef;
+  --color-ink: #2b1d16;
+  --color-ink-soft: #6b5a4c;
+
+  --font-display: 'Prata', 'Georgia', serif;
+  --font-script: 'Marck Script', 'Prata', cursive;
+  --font-sans: 'Commissioner', system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-milk font-sans text-ink antialiased;
+  overflow-x: clip;
+  font-feature-settings: 'kern', 'liga';
+}
+::selection {
+  background: #ecd59a;
+  color: #430b16;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ===== Металлическое золото для текста ===== */
+.text-metal {
+  background: linear-gradient(100deg, #8f6b22 0%, #e9cf8b 22%, #fff3c9 34%, #c9a24a 48%, #8f6b22 62%, #ecd59a 80%, #a8842f 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metal-shift 9s ease-in-out infinite alternate;
+}
+@keyframes metal-shift {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Тонкая золотая рамка-обводка у карточек */
+.gold-ring {
+  box-shadow:
+    inset 0 0 0 1px rgb(201 162 74 / 0.35),
+    0 1px 0 rgb(255 255 255 / 0.6) inset;
+}
+
+/* Мягкая «бумажная» фактура молочного фона */
+.paper {
+  background-color: var(--color-milk);
+  background-image:
+    radial-gradient(1200px 500px at 10% -10%, rgb(236 213 154 / 0.18), transparent 60%),
+    radial-gradient(900px 600px at 110% 30%, rgb(107 20 36 / 0.05), transparent 60%);
+}
+
+/* Тёмные бархатные секции */
+.velvet-pine {
+  background:
+    radial-gradient(900px 500px at 80% 0%, rgb(201 162 74 / 0.12), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgb(232 135 58 / 0.08), transparent 60%),
+    linear-gradient(180deg, #0f2419, #173a2b 50%, #0e2219);
+}
+.velvet-wine {
+  background:
+    radial-gradient(800px 500px at 15% 0%, rgb(236 213 154 / 0.14), transparent 60%),
+    radial-gradient(800px 600px at 100% 100%, rgb(0 0 0 / 0.35), transparent 60%),
+    linear-gradient(160deg, #5a1020, #6b1424 45%, #3d0a14);
+}
+
+/* Кнопки */
+.btn-gold {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium tracking-wide text-wine-deep transition-all duration-500;
+  background: linear-gradient(135deg, #f3dfa6, #c9a24a 45%, #e9cf8b 70%, #a8842f);
+  background-size: 200% 200%;
+  box-shadow:
+    0 10px 30px -10px rgb(201 162 74 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -2px 6px rgb(143 107 34 / 0.35);
+}
+.btn-gold:hover {
+  background-position: 100% 100%;
+  box-shadow:
+    0 14px 40px -10px rgb(232 160 70 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -2px 6px rgb(143 107 34 / 0.35);
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-[15px] font-medium transition-all duration-300;
+  border-color: rgb(201 162 74 / 0.55);
+}
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  background: rgb(201 162 74 / 0.12);
+}
+.btn-wine {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-wine px-5 py-2.5 text-sm font-medium text-milk transition-all duration-300;
+  box-shadow: 0 8px 20px -10px rgb(107 20 36 / 0.8);
+}
+.btn-wine:hover {
+  background: #84192d;
+  box-shadow: 0 10px 26px -8px rgb(201 162 74 / 0.7);
+}
+
+/* Мерцание огоньков */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+.twinkle {
+  animation: twinkle var(--tw, 2.6s) ease-in-out infinite;
+  animation-delay: var(--td, 0s);
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.sway {
+  transform-origin: 50% 0;
+  animation: sway var(--sw, 7s) ease-in-out infinite;
+}
+
+@keyframes wa-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes wa-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+
+/* Свой курсор-звезда (включается только на компьютере с мышью) */
+html.cw-cursor,
+html.cw-cursor * {
+  cursor: none !important;
+}
+
+/* Плавные края фото-сцены */
+.hero-mask {
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+@media (min-width: 1024px) {
+  .hero-mask {
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 90%, transparent);
+  }
+}
+
+/* Скрытая полоса прокрутки у каруселей */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Уважение к настройке «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
